@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yja 直播歌单 · 直播歌曲历史</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>ıllı</i> Yja 直播歌单</strong><nav><button class="active">歌曲</button><button>直播回放</button></nav><a href="https://github.com/IzayoiSake/YjaSongsStreamHistory" target="_blank" rel="noopener">GitHub ↗</a></header>
+<main>
+<section>
+<div class="eyebrow">●　YJA　/　LIVE ARCHIVE</div>
+<h1>直播歌曲历史<span>.</span></h1>
+<div id="stats">正在加载歌单…</div>
+<img src="vinyl.svg" alt="">
+</section>
+<form>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索歌曲、歌手、专辑或回放" aria-label="搜索" id="query"></label>
+<input id="artist" list="artists" placeholder="全部歌手" aria-label="歌手"><datalist id="artists"></datalist>
+<div class="dates"><input id="start" type="date" aria-label="起始直播日期">至<input id="end" type="date" aria-label="结束直播日期"></div>
+<button type="reset">重置</button>
+</form>
+<div class="bar"><h2 id="heading">歌曲列表</h2><small id="count" aria-live="polite"></small><select id="sort" aria-label="排序"><option>直播日期从新到旧</option><option>直播日期从旧到新</option><option>歌曲名称 A–Z</option></select></div>
+<div id="list"></div>
+<div id="pages"></div>
+<footer>歌曲信息由自动识别生成，歌名、歌手与时间点可能有误。日期按直播当天显示。</footer>
+</main>
+<script src="app.js"></script>
+</html>

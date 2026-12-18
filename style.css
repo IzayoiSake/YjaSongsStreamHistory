@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:auto;background:#f7f8fc;color:#23243b;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header,main{width:min(1150px,93%);margin:auto}
+header,form,label,.dates,.bar,#pages,.row,.group,nav{display:flex;align-items:center;gap:12px}
+header{height:76px;gap:5vw}strong{font-size:19px}i{display:inline-block;background:#7253eb;color:white;padding:1px 7px;border-radius:10px;margin-right:6px}
+a{text-decoration:none;color:inherit}header a,.bar select{margin-left:auto}
+button,select,input,label,.dates{font:inherit;color:inherit;background:white;border:1px solid #e2e3ef;border-radius:10px;padding:10px;min-width:0}
+button,select{cursor:pointer}button{background:none;border-color:transparent}
+.active,button:hover,.play{color:#6846da;background:#ece8ff}
+section{position:relative;background:linear-gradient(120deg,#e5dfff,#e0e5ff 56%,#ffdfeb);border-radius:24px;padding:32px 4%;overflow:hidden}
+section img{position:absolute;right:0;top:0;height:110%}
+h1{font-size:clamp(30px,4vw,48px);margin:6px 0;letter-spacing:.03em}
+span,.eyebrow,a:hover{color:#704bef}.eyebrow{font:bold 12px Arial;letter-spacing:2px}
+form{margin:22px 0;flex-wrap:wrap}.search{flex:1;min-width:220px}
+label input,.dates input{padding:0;border:none;width:100%}.dates{color:#585970}
+#artist{width:170px}h2{font-size:20px}small,footer,.labels{color:#73778d;font-size:13px}
+.bar select{background:none;border:none}
+#list{background:white;border:1px solid #e7e7f1;border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:2fr 1.2fr 1.6fr 1fr 115px;padding:14px 22px;border-bottom:1px solid #eeeef5;overflow-wrap:anywhere}
+.row:hover,.labels,.group{background:#f4f3fc}.row b{font-size:15px}
+.play{text-align:center;border-radius:30px;padding:6px;font:600 14px/1.5 Consolas,monospace}
+.play:hover{background:#7153dd;color:white}
+.group{padding:16px;font-weight:bold;color:#593fbd}
+#pages{justify-content:center;margin:22px auto}footer{text-align:center;margin:30px auto}
+@media(max-width:920px){section img{right:-120px}.row{grid-template-columns:1.7fr 1fr 1fr 115px}.album{display:none}}
+@media(max-width:700px){
+header{gap:0;justify-content:space-between;height:65px}header a,.labels, .row.labels{display:none}strong{font-size:16px}nav{gap:0}
+section{padding:22px 16px}section img{width:46%;top:-8%;height:auto;right:-12%;clip-path:inset(0 0 24% 0)}
+#stats{font-size:12px}.eyebrow{font-size:10px}
+form{gap:8px;margin:14px 0 0}.search{flex-basis:100%}#artist{width:calc(100% - 65px)}.dates{order:4;width:100%}
+.row{grid-template-columns:1fr 105px;gap:5px;padding:13px}.row .play{grid-area:1/2}
+.row small{grid-column:2;text-align:center}.row .album{display:block;grid-column:1/-1;grid-row:3;color:#757688;font-size:12px}
+.bar{gap:5px}.bar select{font-size:12px;padding:4px}h2{font-size:17px}
+}
+@media(max-width:700px){section img{top:auto;bottom:0;right:-17%;clip-path:none;width:49%}#stats{width:75%;text-wrap:balance}}
