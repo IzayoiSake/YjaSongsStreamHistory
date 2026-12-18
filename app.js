@@ -11,7 +11,8 @@ function link(text, video, seconds, cls) {
   const a = node('a', text, cls)
   a.href = 'https://www.bilibili.com/video/'+video.bv+'/?p='+video.page+'&t='+seconds
   a.target = '_blank'
-  a.rel = 'noopener'
+  // Bilibili can show a missing-video page for GitHub Pages referrers.
+  a.rel = 'noopener noreferrer'
   a.title = video.title+' · P'+video.page
   return a
 }
