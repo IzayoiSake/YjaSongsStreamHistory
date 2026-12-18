@@ -19,6 +19,34 @@ function link(text, video, seconds, cls) {
 function clock(t) {
   return [Math.floor(t/3600), Math.floor(t/60)%60, t%60].map(n=>String(n).padStart(2,'0')).join(':')
 }
+const photos = [
+  ['shanghai','上海 · 收官现场','2026.09.26','5350333875229863','50% 15%'],
+  ['stage','上海 · 舞台','2026.09.26','5350333875229863','50% 55%'],
+  ['poster','上海 · 收官海报','2026.09.26','5335930531481081'],
+  ['guangzhou','广州 · 生日特别场','2026.06.07','5303941376248073'],
+  ['beijing','北京 · 演出海报','2026.04.25','5281505282890514'],
+  ['changsha','长沙 · 首场排练','2025.12.06','5240880606744305','50% 35%']
+]
+photos.forEach(([photo,city,date,post,position],index)=>{
+  const button=node('button','')
+  button.title=city
+  const thumb=node('img','')
+  thumb.src=photo+'.jpg'
+  thumb.alt=city
+  thumb.style.objectPosition=position || 'center'
+  button.append(thumb)
+  $('gallery').append(button)
+  button.onclick=()=>{
+    for (const item of $('gallery').children) item.setAttribute('aria-pressed',item===button)
+    $('scene').src=thumb.src
+    $('scene').alt='易嘉爱 GIFT '+city
+    $('scene').style.objectPosition=thumb.style.objectPosition
+    $('hero').classList.toggle('poster',!position)
+    $('credit').href='https://www.sina.cn/news/detail/'+post+'.html'
+    $('credit').textContent='GIFT　'+city+'　 /　'+date+' ↗'
+  }
+  if (!index) button.click()
+})
 let rows = [], grouped = false, page = 1
 const artists = new Set()
 function render(reset=true) {
@@ -101,6 +129,6 @@ fetch('songs.json').then(response=>response.json()).then(videos=>{
   })
   for (const artist of [...artists].sort(new Intl.Collator('zh').compare))
     $('artists').append(new Option(artist,artist))
-  $('stats').textContent = rows.length.toLocaleString()+' 条歌曲记录　 /　 '+new Set(videos.map(v=>v.bv)).size+' 个视频　 /　 截至 '+videos.map(v=>v.day).sort().pop()
+  $('stats').replaceChildren(node('b',rows.length.toLocaleString()),' 条记录　',node('b',new Set(videos.map(v=>v.bv)).size),' 个视频',node('small','截至 '+videos.map(v=>v.day).sort().pop()))
   render()
 }).catch(()=>{ $('stats').textContent='歌单加载失败，请刷新重试' })
